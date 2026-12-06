@@ -1,0 +1,68 @@
+{
+  "brand": "Equipment Library",
+  "networks": [
+    {
+      "name": "equipment_library",
+      "front_man": "kit_librarian",
+      "hocon": "./equipment_library.network.json",
+      "description": "Check lendable equipment, pickup windows and kit availability.",
+      "sample_queries": [
+        "Which kit has a projector and microphones on Saturday for a 14:00 workshop if I can collect from 13:00?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "equipment_library",
+    "front_man": "kit_librarian",
+    "available": false,
+    "reason": "Static browser site."
+  },
+  "theme": {
+    "primary": "#413da8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "equipment_library",
+        "front_man": "kit_librarian",
+        "aliases": [
+          "equipment_library",
+          "kit_librarian"
+        ],
+        "url": "equipment_library"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "check_kits"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "equipment_library",
+  "front_man": "kit_librarian",
+  "available": false,
+  "reason": "Static browser site."
+}

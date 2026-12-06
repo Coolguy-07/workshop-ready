@@ -1,0 +1,3 @@
+Workshop Ready
+This distribution includes the agentic-web browser runtime from Cognizant AI Lab and its contributors, commit 973af218c654c3da30b013b7361a5f002bad2f94. See runtime/LICENSE.txt and the copyright and license notices in the bundled files. Project source is available under the Apache License, Version 2.0.
+

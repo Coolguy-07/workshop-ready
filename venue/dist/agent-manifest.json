@@ -1,0 +1,70 @@
+{
+  "brand": "Workshop Ready",
+  "networks": [
+    {
+      "name": "workshop_planner",
+      "front_man": "venue_coordinator",
+      "hocon": "./workshop_planner.network.json",
+      "description": "Find a room and coordinate equipment pickup for a community workshop.",
+      "sample_queries": [
+        "Plan Saturday 14:00–16:00 for 20 people with step-free access, a projector and microphones. I can collect from 13:00."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://workshop-ready-library.taupecricket64.chatgpt.site"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "workshop_planner",
+    "front_man": "venue_coordinator",
+    "available": false,
+    "reason": "Static browser site."
+  },
+  "theme": {
+    "primary": "#413da8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "workshop_planner",
+        "front_man": "venue_coordinator",
+        "aliases": [
+          "workshop_planner",
+          "venue_coordinator"
+        ],
+        "url": "workshop_planner"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_rooms"
+    ]
+  }
+}

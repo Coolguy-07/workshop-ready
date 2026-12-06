@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "workshop_planner",
+  "front_man": "venue_coordinator",
+  "available": false,
+  "reason": "Static browser site."
+}

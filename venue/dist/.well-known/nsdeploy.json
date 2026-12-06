@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "workshop_planner",
+      "front_man": "venue_coordinator",
+      "aliases": [
+        "workshop_planner",
+        "venue_coordinator"
+      ],
+      "url": "workshop_planner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
